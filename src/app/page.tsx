@@ -1,103 +1,126 @@
+import { ArticleCard } from "@/components/ArticleCard";
+import { Header } from "@/components/Header";
+import { Hero } from "@/components/Hero";
+import { Sidebar } from "@/components/Sidebar";
 import Image from "next/image";
+
+const featuredArticles = [
+  {
+    title: "El Poder de la Oración en Tiempos Difíciles",
+    excerpt:
+      "Descubre cómo la oración puede transformar tu vida y fortalecer tu fe cuando enfrentas desafíos. Una guía práctica para desarrollar una vida de oración más profunda y significativa.",
+    author: "Pastor Miguel Hernández",
+    date: "15 de Enero, 2024",
+    category: "Oración",
+    readTime: "8 min de lectura",
+    slug: "el-poder-de-la-oracion",
+    likes: 47,
+    comments: 12,
+    imageUrl:
+      "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=600&h=400&fit=crop",
+  },
+  {
+    title: "Cómo Encontrar Paz en la Palabra de Dios",
+    excerpt:
+      "En un mundo lleno de ansiedad y preocupación, la Biblia nos ofrece verdadera paz. Aprende a meditar en las Escrituras y encontrar descanso para tu alma.",
+    author: "Ana María González",
+    date: "12 de Enero, 2024",
+    category: "Biblia",
+    readTime: "6 min de lectura",
+    slug: "paz-en-la-palabra",
+    likes: 32,
+    comments: 8,
+    imageUrl:
+      "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&h=400&fit=crop",
+  },
+  {
+    title: "Vivir en Comunidad Cristiana: Unidos en Amor",
+    excerpt:
+      "La importancia de la comunión entre hermanos y cómo podemos edificarnos mutuamente en la fe. Reflexiones sobre el valor de la iglesia local.",
+    author: "Dr. Carlos Ruiz",
+    date: "8 de Enero, 2024",
+    category: "Comunidad",
+    readTime: "10 min de lectura",
+    slug: "comunidad-cristiana",
+    likes: 28,
+    comments: 15,
+    imageUrl:
+      "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=600&h=400&fit=crop",
+  },
+  {
+    title: "La Gracia de Dios: Un Regalo Inmerecido",
+    excerpt:
+      "Explora el concepto bíblico de la gracia y cómo este regalo divino transforma completamente nuestra relación con Dios y con otros.",
+    author: "Pastor Miguel Hernández",
+    date: "5 de Enero, 2024",
+    category: "Doctrina",
+    readTime: "7 min de lectura",
+    slug: "gracia-de-dios",
+    likes: 41,
+    comments: 9,
+    imageUrl:
+      "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=600&h=400&fit=crop",
+  },
+  {
+    title: "Confianza en Tiempos de Incertidumbre",
+    excerpt:
+      "Cuando el futuro parece incierto, podemos encontrar seguridad en las promesas de Dios. Una reflexión sobre la fe en medio de las tormentas de la vida.",
+    author: "Marta Sánchez",
+    date: "2 de Enero, 2024",
+    category: "Fe",
+    readTime: "5 min de lectura",
+    slug: "confianza-incertidumbre",
+    likes: 35,
+    comments: 6,
+    imageUrl:
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop",
+  },
+  {
+    title: "El Gozo del Señor: Nuestra Fortaleza",
+    excerpt:
+      "Descubre la diferencia entre felicidad temporal y el gozo eterno que viene de Dios. Cómo cultivar un corazón gozoso sin importar las circunstancias.",
+    author: "Pastor Juan López",
+    date: "29 de Diciembre, 2023",
+    category: "Gozo",
+    readTime: "9 min de lectura",
+    slug: "gozo-del-senor",
+    likes: 52,
+    comments: 18,
+    imageUrl:
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <>
+      <Header />
+      <Hero />
+      <main className="max-w-5xl mx-auto px-6 py-12">
+        <div className="flex gap-8">
+          {/* Articles Section */}
+          <section className="flex-1">
+            <div className="mb-8">
+              <h2 className="text-3xl font-display font-bold text-foreground mb-4">
+                Artículos Recientes
+              </h2>
+              <p className="text-muted-foreground text-lg leading-relaxed">
+                Reflexiones, estudios bíblicos y enseñanzas para fortalecer tu
+                caminar con Cristo
+              </p>
+            </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+            <div className="grid gap-6">
+              {featuredArticles.map((article, index) => (
+                <ArticleCard key={index} {...article} />
+              ))}
+            </div>
+          </section>
+
+          {/* Sidebar */}
+          <Sidebar />
         </div>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+    </>
   );
 }

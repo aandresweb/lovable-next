@@ -1,26 +1,164 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Christian Blog Design System - Celestial Theme */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Base colors - Pure and peaceful */
+    --background: 0 0% 100%;
+    --foreground: 220 100% 15%;
+
+    /* Card system - Clean and elevated */
+    --card: 0 0% 100%;
+    --card-foreground: 220 100% 15%;
+
+    /* Popover system */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 100% 15%;
+
+    /* Primary - Deep night blue for trust and depth */
+    --primary: 221 83% 33%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Soft celestial blue */
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    /* Muted - Subtle celestial tones */
+    --muted: 195 25% 95%;
+    --muted-foreground: 220 50% 40%;
+
+    /* Accent - Bright celestial highlight */
+    --accent: 195 100% 85%;
+    --accent-foreground: 220 100% 15%;
+
+    /* Destructive - Gentle warning */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and inputs - Soft celestial */
+    --border: 195 20% 90%;
+    --input: 195 20% 90%;
+    --ring: 221 83% 53%;
+
+    /* Divine gradients */
+    --gradient-hero: linear-gradient(
+      135deg,
+      hsl(221, 83%, 33%),
+      hsl(195, 53%, 79%)
+    );
+    --gradient-card: linear-gradient(
+      180deg,
+      hsl(0, 0%, 100%),
+      hsl(195, 10%, 98%)
+    );
+    --gradient-celestial: linear-gradient(
+      45deg,
+      hsl(195, 100%, 85%),
+      hsl(221, 83%, 53%)
+    );
+
+    /* Sacred shadows */
+    --shadow-divine: 0 10px 30px -10px hsl(221, 83%, 33%, 0.2);
+    --shadow-celestial: 0 5px 20px -5px hsl(195, 53%, 79%, 0.3);
+    --shadow-gentle: 0 2px 10px hsl(195, 25%, 50%, 0.1);
+
+    /* Smooth transitions */
+    --transition-divine: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --radius: 0.75rem;
+
+    /* Sidebar - Celestial navigation */
+    --sidebar-background: 195 25% 98%;
+    --sidebar-foreground: 220 100% 15%;
+    --sidebar-primary: 221 83% 33%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 195 100% 92%;
+    --sidebar-accent-foreground: 220 100% 15%;
+    --sidebar-border: 195 20% 90%;
+    --sidebar-ring: 221 83% 53%;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    border: border-border;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Christian typography - Clear and readable */
+  .text-article {
+    font-size: 1.125rem;
+    line-height: 1.75;
+  }
+
+  .text-divine {
+    background: var(--gradient-celestial);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Sacred scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 4px;
+  }
+}
+
+@layer utilities {
+  /* Hero button variant */
+  .btn-hero {
+    background: linear-gradient(
+      to right,
+      hsl(var(--primary)),
+      hsl(var(--secondary))
+    );
+    color: hsl(var(--primary-foreground));
+    transition: all 0.3s ease-out;
+    box-shadow: var(--shadow-divine);
+  }
+
+  .btn-hero:hover {
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    transform: translateY(-2px);
+  }
+
+  /* Card elevations */
+  .card-divine {
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-celestial);
+    transition: all 0.3s ease-in-out;
+  }
+
+  .card-divine:hover {
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    transform: translateY(-4px);
+  }
+
+  /* Article cards */
+  .article-card {
+    border-radius: 0.75rem;
+    border: 1px solid rgb(var(--border) / 0.5);
+  }
+
+  .article-card:hover {
+    border-color: rgb(var(--primary) / 0.2);
+  }
 }
